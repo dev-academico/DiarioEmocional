@@ -6,18 +6,24 @@ Para descobrir as funcionalidades e justificativas das escolhas de tecnologia, a
 
 https://github.com/dev-academico/DiarioEmocional/blob/main/docs/proposta.md
 
-## 2.Pré-requisitos
+## 2. Pré-requisitos
 - Versão Java:  JDK 17+ (Java 17)
-- IDE: Android Studio
-- Linguagem: Kotlin Multiplatform (Compose Multiplatform)
+- IDE: Android Studio Versão 2024.1 ou superior (com o Android SDK 36 e Android Emulator configurados)
+- Git (para clonar o repositório)
 
-### Como rodar o App:
-◦ *Desktop*: ./gradlew :desktopApp:run
-◦ *Android*: ./gradlew :androidApp:installDebug
-•
-### Como rodar os Testes:
-◦ *Testes de Unidade e UI*: ./gradlew :shared:desktopTest
-◦ *Linters*: ./gradlew ktlintCheck detekt
+## 3. Tecnologias utilizadas
+- Kotlin Multiplatform (Android & Desktop JVM)
+- Compose Multiplatform (Material 3)
+- Jetpack Navigation Compose com rotas tipadas (@Serializable)
+- Ktor Client (REST API)
+- Supabase 
+- DataStore Preferences com Okio (Cache offline)
+- kotlinx.serialization & kotlinx.coroutines
+- StateFlow & collectAsStateWithLifecycle()
+- Turbine & kotlinx-coroutines-test
+- Compose UI Test (runComposeUiTest)
+- Ktlint & Detekt
+- GitHub Actions (CI)
 
 ## 3. Como apontar para o backend?
 O aplicativo utiliza o **Ktor Client** para se comunicar dinamicamente com a API REST do S
