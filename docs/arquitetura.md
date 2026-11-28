@@ -10,36 +10,36 @@ A aplicação é dividida em três camadas principais dentro da pasta `commonMai
 
 ```mermaid
 graph TD
-    subgraph "Camada de Apresentação (UI)"
-        Screen[Composables Screens]
-        ViewModel[ViewModels]
-        UiState[UiState + EstadoTela]
+    subgraph Apresentacao["Camada de Apresentação (UI)"]
+        Screen["Composables Screens"]
+        ViewModel["ViewModels"]
+        UiState["UiState + EstadoTela"]
     end
 
-    subgraph "Camada de Domínio (Domain)"
-        Model[Modelos de Domínio]
-        RepoInterface[Interfaces dos Repositórios]
+    subgraph Dominio["Camada de Domínio (Domain)"]
+        Model["Modelos de Domínio"]
+        RepoInterface["Interfaces dos Repositórios"]
     end
 
-    subgraph "Camada de Dados (Data)"
-        RepoImpl[Implementações dos Repositórios]
-        Cache[Cache Local DataStore]
-        Remote[Ktor HTTP Client]
-        DTO[DTOs e Mappers]
+    subgraph Dados["Camada de Dados (Data)"]
+        RepoImpl["Implementações dos Repositórios"]
+        Cache["Cache Local DataStore"]
+        Remote["Ktor HTTP Client"]
+        DTO["DTOs e Mappers"]
     end
 
-    subgraph "Infraestrutura Externa"
-        Supabase[(Supabase REST API)]
+    subgraph Infraestrutura["Infraestrutura Externa"]
+        Supabase[("Supabase REST API")]
     end
 
-    Screen -->|Observa StateFlow| ViewModel
-    ViewModel -->|Injeta interface| RepoInterface
-    RepoImpl ..|> RepoInterface
+    Screen --> ViewModel
+    ViewModel --> RepoInterface
+    RepoImpl -.-> RepoInterface
     RepoImpl --> Remote
     RepoImpl --> Cache
-    Remote -->|Requisições HTTP| Supabase
+    Remote --> Supabase
     Remote --> DTO
-    DTO -->|paraDominio| Model
+    DTO --> Model
 ```
 
 ---
@@ -51,12 +51,12 @@ Abaixo está o fluxo completo que um dado (ex: a lista de **Relatos**) percorre 
 ```mermaid
 sequenceDiagram
     autonumber
-    participant Backend as Supabase (REST API)
+    participant Backend as Supabase REST API
     participant Ktor as Ktor HTTP Client
-    participant DTO as DTOs & Mappers
-    participant Repo as RelatoRepositoryComCache / Impl
+    participant DTO as DTOs e Mappers
+    participant Repo as RelatoRepositoryComCache
     participant VM as RelatosViewModel
-    participant UI as RelatosScreen (Compose)
+    participant UI as RelatosScreen
 
     UI->>VM: Tela aberta (carregar)
     VM->>VM: Emite EstadoTela.Carregando
@@ -65,7 +65,7 @@ sequenceDiagram
     Ktor->>Backend: HTTP Request
     Backend-->>Ktor: 200 OK (JSON)
     Ktor-->>DTO: Deserialização com kotlinx.serialization
-    DTO->>Repo: DTO.paraDominio() -> List<Relato>
+    DTO->>Repo: Converte DTO para modelo Relato
     Repo->>Repo: Salva cópia atualizada no DataStore
     Repo-->>VM: Retorna Listagem(relatos, doCache = false)
     VM->>VM: Emite EstadoTela.Sucesso(relatos)
