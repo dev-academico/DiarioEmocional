@@ -85,12 +85,11 @@ sequenceDiagram
 ---
 
 ## 3. Justificativa do Gerenciamento de Estado
+Para o gerenciamento de estado da aplicação, adotamos o padrão Unidirectional Data Flow (UDF) com MVI, utilizando StateFlow e a interface selada EstadoTela. 
 
-Adotamos o padrão **MVI / Unidirectional Data Flow (UDF)** utilizando **StateFlow** e **Sealed Interfaces (`EstadoTela`)**:
+As interfaces seladas garantem uma representação finita e exaustiva dos quatro estados possíveis da interface (Carregando, Vazio, Sucesso e Erro), o que obriga o compilador do Kotlin a exigir o tratamento completo de todos os cenários na tela por meio de uma expressão when sem bloco else, eliminando comportamentos inesperados como telas em branco ou spinners infinitos. Além disso, o estado mutável MutableStateFlow permanece estritamente privado dentro do ViewModel, enquanto a interface do usuário tem acesso apenas a uma versão imutável de leitura em StateFlow, assegurando que o ViewModel atue como a única fonte da verdade. 
 
-* **Interfaces Seladas (`EstadoTela`):** Garantem uma representação finita e exaustiva dos estados possíveis da UI (`Carregando`, `Vazio`, `Sucesso` e `Erro`). Isso obriga o compilador do Kotlin a exigir o tratamento de todos os estados na tela (expressão `when` sem bloco `else`), eliminando comportamentos inesperados como telas em branco ou spinners infinitos.
-* **Encapsulamento de Estado:** O estado mutável (`MutableStateFlow`) é estritamente privado dentro do ViewModel. A UI tem acesso apenas a uma versão imutável de leitura (`StateFlow`), garantindo que o ViewModel seja a **única fonte da verdade** (*Single Source of Truth*).
-* **`collectAsStateWithLifecycle()`:** Utilizado na UI para observar o fluxo respeitando o ciclo de vida da plataforma. Quando o app vai para segundo plano ou a tela fica inativa, a coleta de dados é automaticamente pausada, economizando recursos de CPU e bateria e prevenindo vazamentos de memória (*memory leaks*).
+Por fim, a observação do fluxo na interface é feita utilizando collectAsStateWithLifecycle(), que respeita o ciclo de vida da plataforma e pausa automaticamente a coleta de dados quando o aplicativo entra em segundo plano ou a tela fica inativa, otimizando o consumo de CPU e bateria, além de prevenir vazamentos de memória.
 
 ---
 
