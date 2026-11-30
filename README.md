@@ -115,3 +115,4 @@ Implementações para garantir suporte a leitores de tela (TalkBack) e diretrize
 https://youtu.be/lXQpVL2p2is?is=0zovS1DKr7hNfq07
 
 ## 8. Video de apresentação (Sprint 2)
+https://youtu.be/DHawNdwHSRM?si=8MW2OSyyjYjSdd6B
